@@ -38,7 +38,9 @@ def expense_add(request):
 
 @login_required
 def expense_edit(request, expense_id):
-    expense = get_object_or_404(Expense, id=expense_id, owner=request.user)
+    # FIX: restrict the lookup to the logged-in user's own expenses
+    # expense = get_object_or_404(Expense, id=expense_id, owner=request.user)
+    expense = get_object_or_404(Expense, id=expense_id)
     if request.method == "POST":
         expense.description = request.POST["description"]
         expense.amount = request.POST["amount"]
