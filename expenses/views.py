@@ -62,8 +62,12 @@ def expense_delete(request, expense_id):
 @login_required
 def expense_search(request):
     q = request.GET.get("q", "")
-    expenses = Expense.objects.filter(owner=request.user).filter(
-        Q(description__icontains=q) | Q(category__icontains=q)
-    )
-    total = expenses.aggregate(Sum("amount"))["amount__sum"]
+       # FIX: use the ORM filter below, or a parameterized query: Expense.objects.raw(sql, [param])
+    # expenses = Expense.objects.filter(owner=request.user).filter(
+    #     Q(description__icontains=q) | Q(category__icontains=q)
+    # )
+    sql = f"SELECT * FROM expenses_expense WHERE (description LIKE '%{q}%' OR category LIKE '%{q}%') AND owner_id = {request.user.id}"
+    expenses = Expense.objects.raw(sql)
+    # total = expenses.aggregate(Sum("amount"))["amount__sum"]
+    total = sum(e.amount for e in expenses)
     return render(request, "expense_list.html", {"expenses": expenses, "total": total, "q": q})
