@@ -51,7 +51,11 @@ def expense_edit(request, expense_id):
         return redirect("expense_list")
     return render(request, "expense_edit.html", {"expense": expense})
 
-
+# FIX: log sensitive events, e.g.:
+# import logging
+# logger = logging.getLogger(__name__)
+# logger.warning(f"Failed login attempt for username={username}")  # add inside a custom login view
+# logger.info(f"Expense {expense_id} deleted by user {request.user}")  # add inside expense_delete
 @login_required
 def expense_delete(request, expense_id):
     expense = get_object_or_404(Expense, id=expense_id, owner=request.user)
