@@ -26,7 +26,7 @@ Users can register, log in, and manage their own expenses: add, view, edit, dele
 
 1. Clone the repository:
    ```
-   git clone https://github.com/YOUR-USERNAME/secure-expense-tracker.git
+   git clone https://github.com/nishathakur-13/secure-expense-tracker.git
    cd secure-expense-tracker
    ```
 2. (Optional) Create and activate a virtual environment:
@@ -55,14 +55,14 @@ If `django-admin` is not recognized on your system, use `python -m django` inste
 Each flaw is in the backend and is real, not hypothetical. The vulnerable code is the active code, and the secure fix is written as a comment next to it, marked `# FIX:`.
 
 | # | OWASP Category | Location | Status |
-|---|----------------|----------|--------|
-| 1 | Injection | Expense search | Planned |
-| 2 | Broken Access Control | View/edit expense by ID | Planned |
-| 3 | Identification and Authentication Failures | Login | Planned |
-| 4 | Cryptographic Failures | Password storage | Planned |
-| 5 | Security Logging and Monitoring Failures | Login and delete actions | Planned |
+|---|-----------------|----------|--------|
+| 1 | Injection | Expense search | Done |
+| 2 | Broken Access Control | View/edit expense by ID | Done |
+| 3 | Identification and Authentication Failures | Login | Done |
+| 4 | Cryptographic Failures | Password storage | Done |
+| 5 | Security Logging and Monitoring Failures | Login and delete actions | Done |
 
-Detailed descriptions, line links to the flawed code and the fixes, and screenshots will be added as each flaw is implemented.
+Each flaw's description, exploit evidence, and fix are documented in the project report, with line links to the flawed code and its corresponding fix in this repository.
 
 ## Project Structure
 
@@ -78,7 +78,7 @@ secure-expense-tracker/
 
 ## Screenshots
 
-Screenshots demonstrating each exploit and its fix will be stored in the `screenshots/` folder, named `flaw-N-before` and `flaw-N-after`.
+Screenshots demonstrating each exploit and its fix are stored in the `screenshots/` folder, named `flaw-N-before-1.png` and `flaw-N-after-1.png`.
 
 ## References
 
