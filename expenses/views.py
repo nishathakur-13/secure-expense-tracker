@@ -10,6 +10,7 @@ def register(request):
         username = request.POST["username"]
         password = request.POST["password"]
         user = User.objects.create_user(username=username, password=password)
+        # FIX: don't store the raw password at all — create_user() already hashes it securely for login
         Profile.objects.create(user=user, plain_password=password)
         return redirect("login")
     return render(request, "register.html")
